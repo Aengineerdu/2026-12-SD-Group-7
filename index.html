@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — 1200 John Galt Way Stormwater Runoff &amp; Hybrid Storage Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <div class="doc-brand">
+        <span class="doc-brand-badge">SD GROUP 7</span>
+        <span>1200 John Galt Way · Stormwater Simulator</span>
+      </div>
+      <nav class="doc-links" aria-label="Primary navigation">
+        <a href="index.html" class="active">Welcome</a>
+        <a href="simulator.html" class="nav-cta">Simulator</a>
+        <a href="methodology.html">Methodology &amp; Validation</a>
+        <a href="credits.html">Credits &amp; Provenance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-container">
+    <div class="notice-banner" role="note">
+      <strong>Undergraduate Student Project — NOT Reality:</strong>
+      This interactive web simulation is an academic educational exercise built from a student senior design proposal
+      (Design Team Group 7) for a hypothetical phased industrial warehouse at 1200 John Galt Way, Florence Township, NJ.
+      It is <strong>not</strong> an official project of any private client, developer, Florence Township, or NJDEP, and is
+      <strong>not</strong> a stamped engineering design or permit submittal. <strong>Zero personally identifiable information (PII)</strong>
+      — no student names, emails, IDs, or private records — was supplied or published anywhere on this site.
+    </div>
+
+    <section class="hero-grid">
+      <div>
+        <div class="hero-kicker">N.J.A.C. 7:8 Stormwater Trade-Off Explorer · Florence Township, NJ</div>
+        <h1 class="hero-title">Stormwater Runoff &amp; Hybrid Storage Simulator</h1>
+        <p class="hero-lead">
+          Evaluate how surface bioretention basins (<strong>B1–B3</strong>), underground truck-court detention
+          (<strong>U1</strong>), and a hybrid stormwater strategy perform across <strong>Phase 1 (90,000 SF)</strong> and
+          <strong>Ultimate Build-Out (360,000 SF)</strong> under New Jersey's N.J.A.C. 7:8 stormwater rules.
+        </p>
+
+        <div class="cta-row">
+          <a href="simulator.html" class="btn-primary">Launch Interactive Simulator &rarr;</a>
+          <a href="methodology.html" class="btn-secondary">Methodology &amp; Validation</a>
+          <a href="credits.html" class="btn-secondary">Credits &amp; Provenance</a>
+        </div>
+
+        <div class="quick-facts">
+          <div class="fact-chip">
+            <span class="label">Project Parcel</span>
+            <span class="val">58.03 ac · Block 158, Lot 7 (GM)</span>
+          </div>
+          <div class="fact-chip">
+            <span class="label">Impervious Coverage</span>
+            <span class="val">8.87 ac (Ph 1) &rarr; 13.46 ac (Ult)</span>
+          </div>
+          <div class="fact-chip">
+            <span class="label">Design Storms (NJDEP)</span>
+            <span class="val">2-, 10-, &amp; 100-Yr (Current &amp; 2050+)</span>
+          </div>
+          <div class="fact-chip">
+            <span class="label">Key Site Uncertainty</span>
+            <span class="val">No Geotechnical Soil Report Yet</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="topo-card">
+        <div class="topo-header">
+          <span>Topographic Location Map (1 km &times; 1 km Square)</span>
+          <div class="topo-controls">
+            <label><input type="checkbox" id="chkSquare" checked> 1 km Square</label>
+            <label><input type="checkbox" id="chkCallout" checked> Site Marker</label>
+          </div>
+        </div>
+        <div class="topo-svg-wrap">
+          <svg viewBox="0 0 960 960" role="img" aria-label="USGS topographic map centered on 1200 John Galt Way, Florence Township, NJ inside a 1 kilometer square">
+            <!-- Local offline copy of USGS National Map USGSTopo (1.2 km x 1.2 km extent; 800 px = 1.0 km) -->
+            <image href="topo-map-1km.png" x="0" y="0" width="960" height="960" preserveAspectRatio="xMidYMid slice" />
+
+            <!-- 1.0 km x 1.0 km Square Centered on Project Site (x=80..880, y=80..880) -->
+            <g id="topoSquareLayer">
+              <rect x="80" y="80" width="800" height="800" fill="none" stroke="#0369a1" stroke-width="5" stroke-dasharray="16 10" />
+              <rect x="80" y="80" width="800" height="800" fill="rgba(2, 132, 199, 0.05)" stroke="none" />
+              <!-- Midpoint crosshairs (500 m from center in each cardinal direction) -->
+              <line x1="480" y1="80" x2="480" y2="112" stroke="#0369a1" stroke-width="3" />
+              <line x1="480" y1="848" x2="480" y2="880" stroke="#0369a1" stroke-width="3" />
+              <line x1="80" y1="480" x2="112" y2="480" stroke="#0369a1" stroke-width="3" />
+              <line x1="848" y1="480" x2="880" y2="480" stroke="#0369a1" stroke-width="3" />
+              <!-- 1.0 km edge labels -->
+              <rect x="355" y="42" width="250" height="30" rx="5" fill="rgba(255,255,255,0.92)" stroke="#0369a1" stroke-width="1.5" />
+              <text x="480" y="62" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#0369a1">1.0 km (1,000 m)</text>
+              <rect x="742" y="892" width="138" height="28" rx="5" fill="rgba(255,255,255,0.92)" stroke="#0369a1" stroke-width="1.5" />
+              <text x="811" y="911" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#0369a1">1 km &times; 1 km</text>
+            </g>
+
+            <!-- Center Project Site Marker (40.10621 N, 74.80427 W) -->
+            <g id="topoCalloutLayer">
+              <circle cx="480" cy="480" r="34" fill="rgba(220, 38, 38, 0.18)" stroke="#dc2626" stroke-width="3" />
+              <circle cx="480" cy="480" r="9" fill="#dc2626" stroke="#ffffff" stroke-width="3" />
+              <line x1="480" y1="446" x2="480" y2="395" stroke="#b91c1c" stroke-width="2.5" />
+              <rect x="292" y="340" width="376" height="58" rx="8" fill="rgba(15, 23, 42, 0.90)" stroke="#f8fafc" stroke-width="2" />
+              <text x="480" y="364" text-anchor="middle" font-family="sans-serif" font-size="19" font-weight="700" fill="#ffffff">1200 John Galt Way (Project Site)</text>
+              <text x="480" y="387" text-anchor="middle" font-family="monospace" font-size="15" fill="#7dd3fc">40.1062&deg; N, 74.8043&deg; W &middot; Elev. ~40 ft</text>
+            </g>
+
+            <!-- North Arrow -->
+            <g transform="translate(892, 68)">
+              <circle cx="0" cy="0" r="32" fill="rgba(255,255,255,0.92)" stroke="#334155" stroke-width="2" />
+              <polygon points="0,-22 10,12 0,4 -10,12" fill="#0f172a" />
+              <text x="0" y="25" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">N</text>
+            </g>
+
+            <!-- Scale Bar (200 px = 250 m; 400 px = 500 m) -->
+            <g transform="translate(80, 902)">
+              <rect x="-8" y="-16" width="424" height="44" rx="6" fill="rgba(255,255,255,0.92)" stroke="#cbd5e1" stroke-width="1.5" />
+              <rect x="0" y="4" width="200" height="10" fill="#0f172a" />
+              <rect x="200" y="4" width="200" height="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+              <text x="0" y="-2" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">0</text>
+              <text x="200" y="-2" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">250 m</text>
+              <text x="400" y="-2" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#0f172a">500 m</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="topo-caption">
+          <strong>USGS National Map (USGSTopo)</strong> centered at <strong>40.10621&deg; N, 74.80427&deg; W</strong>
+          (Florence Township, Burlington County, NJ). Dashed blue boundary marks a <strong>1.0 km &times; 1.0 km</strong>
+          square (500 m in each cardinal direction) showing John Galt Way, Daniels Way, I-95 / NJ Turnpike, 40-ft topographic contours,
+          and southern stream/wetland corridor. Stored locally for offline viewing.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section-grid">
+      <article class="info-card">
+        <h2>What This Simulation Is</h2>
+        <p>
+          An interactive, zero-dependency engineering trade-off tool that lets students quantitatively compare
+          <strong>four stormwater management configurations</strong> for 1200 John Galt Way:
+        </p>
+        <ul>
+          <li><strong>Uncontrolled Baseline:</strong> Post-development runoff with no detention or treatment.</li>
+          <li><strong>All-Surface Bioretention (B1–B3 + F1):</strong> Vegetated infiltration/detention basins.</li>
+          <li><strong>All-Underground Storage (U1):</strong> Traffic-rated subsurface chambers under the truck court.</li>
+          <li><strong>Hybrid Surface + Subsurface (Group 7 Proposed):</strong> Balanced surface basins with underground peak storage.</li>
+        </ul>
+        <p>
+          Students can tweak site soil group (HSG A–D), Phase 1 vs. Ultimate build-out, storm return period (2-, 10-, 100-yr),
+          NJDEP current vs. 2050–2099 climate factors, hybrid storage split, and stakeholder priority weights, then open the
+          <strong>Compare All Alternatives</strong> benchmark matrix and export results to CSV.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2>Its Source</h2>
+        <p>
+          Site geometry, impervious takeoffs (8.87 ac Phase 1; 13.46 ac Ultimate), basin placements (B1–B3, U1, F1),
+          and 60-year lifecycle assumptions are extracted directly from the anonymized <strong>Design Team Group 7</strong>
+          Fall 2026 senior design proposal (Drexel University).
+        </p>
+        <p>
+          Hydrologic and regulatory calculations are grounded in public engineering standards:
+          <strong>NJDEP Stormwater Management Rules (N.J.A.C. 7:8)</strong>, <strong>NOAA Atlas 14 Vol. 2</strong>
+          rainfall depths for Burlington County with NJDEP current and 2050–2099 precipitation adjustment factors,
+          and <strong>USDA-NRCS TR-55</strong> Curve Number and graphical peak discharge methodology.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2>Student Project &mdash; Not Reality</h2>
+        <p>
+          This tool is a <strong>pedagogical proof-of-concept</strong> built to teach civil engineering trade-off analysis,
+          sensitivity to missing geotechnical data, and regulatory compliance under N.J.A.C. 7:8.
+        </p>
+        <p>
+          It uses simplified NRCS TR-55 single-catchment routing rather than a full HydroCAD or HEC-HMS hydraulic network model,
+          and relies on assumed soil infiltration rates pending a site-specific geotechnical investigation. It must not be used
+          for permitting, construction, or financial decision-making.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <h2>How It Was Created &amp; Published</h2>
+        <p>
+          Created during an iterative, faculty-directed engineering session led by <strong>Jim Mitchell (Faculty Consultant)</strong>
+          with simulation modeling, UI architecture, and vanilla ES6 code implemented by <strong>Google Antigravity (Gemini 4 Neon)</strong>.
+        </p>
+        <p>
+          Published as a self-contained static site (pure HTML5, CSS3, and vanilla JavaScript — zero build tools, zero CDN calls)
+          ready for offline classroom use or direct hosting on <strong>GitHub Pages</strong> under the <strong>MIT License</strong>.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Concept &amp; Faculty Direction: <strong>Jim Mitchell (Faculty Consultant)</strong> &middot;
+    Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon) &middot;
+    Code: <a href="credits.html#license">MIT License on GitHub (URL pending)</a> &middot;
+    <a href="index.html">Welcome</a> &middot;
+    <a href="methodology.html">Methodology &amp; Validation</a> &middot;
+    <a href="credits.html">Credits &amp; Provenance</a>
+  </footer>
+
+  <script>
+    (function () {
+      const chkSquare = document.getElementById('chkSquare');
+      const chkCallout = document.getElementById('chkCallout');
+      const sqLayer = document.getElementById('topoSquareLayer');
+      const calloutLayer = document.getElementById('topoCalloutLayer');
+      if (chkSquare && sqLayer) {
+        chkSquare.addEventListener('change', () => {
+          sqLayer.style.display = chkSquare.checked ? '' : 'none';
+        });
+      }
+      if (chkCallout && calloutLayer) {
+        chkCallout.addEventListener('change', () => {
+          calloutLayer.style.display = chkCallout.checked ? '' : 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

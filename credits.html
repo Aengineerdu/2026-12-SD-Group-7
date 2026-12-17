@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credits &amp; Provenance — 1200 John Galt Way Stormwater Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <div class="doc-brand">
+        <span class="doc-brand-badge">SD GROUP 7</span>
+        <span>1200 John Galt Way &middot; Credits &amp; Provenance</span>
+      </div>
+      <nav class="doc-links" aria-label="Primary navigation">
+        <a href="index.html">Welcome</a>
+        <a href="simulator.html" class="nav-cta">Simulator</a>
+        <a href="methodology.html">Methodology &amp; Validation</a>
+        <a href="credits.html" class="active">Credits &amp; Provenance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-container">
+    <section class="doc-section">
+      <h2>1. Project Roles &amp; Human&ndash;AI Division of Labor</h2>
+      <div class="section-grid">
+        <article class="info-card">
+          <h3>Human Stewardship &amp; Faculty Direction</h3>
+          <p><strong>Jim Mitchell (Faculty Consultant)</strong></p>
+          <ul>
+            <li>Defined the educational mission, problem scope, and selection of the N.J.A.C. 7:8 stormwater trade-off simulation.</li>
+            <li>Provided the anonymized student design proposal (Design Team Group 7) and requested the 1 km &times; 1 km USGS topographic location map.</li>
+            <li>Reviewed engineering trade-offs, validation expectations, and classroom suitability.</li>
+            <li>Holds sole legal copyright for this repository under the MIT License.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>AI Simulation Modeling, UI &amp; Code</h3>
+          <p><strong>Google Antigravity (Gemini 4 Neon)</strong></p>
+          <ul>
+            <li>Extracted site geometry, impervious coverage, and 60-year lifecycle parameters from the student report.</li>
+            <li>Integrated public NOAA Atlas 14, NJDEP N.J.A.C. 7:8 (current &amp; 2050&ndash;2099), NRCS TR-55, and USGS National Map datasets.</li>
+            <li>Authored the zero-dependency HTML5, CSS3, Canvas visualization, and vanilla ES6 JavaScript simulation engine.</li>
+            <li>Produced the methodology, validation protocol, and provenance documentation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="doc-section" id="license">
+      <h2>2. Open-Source License, Legal Copyright &amp; Zero-PII Statement</h2>
+      <div class="info-card">
+        <p>
+          <strong>Open-Source License:</strong> Released under the <strong>MIT License</strong> (2026). The repository
+          <code>LICENSE</code> file lists <strong>only</strong> the human copyright holder (<code>Copyright (c) 2026 Jim Mitchell</code>)
+          in accordance with copyright law, while AI implementation provenance is transparently documented here, in every page footer,
+          and in <code>README.md</code>. GitHub repository URL: <em>pending publication</em>.
+        </p>
+        <p>
+          <strong>Zero-PII Guarantee:</strong> No student names, university IDs, email addresses, grades, or private client records
+          were supplied to the AI system or published in any file of this site. All site parameters reflect technical design data
+          from the anonymized Group 7 proposal and public regulatory standards.
+        </p>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>3. Third-Party Libraries &amp; Runtime Dependencies</h2>
+      <div class="info-card">
+        <p>
+          <strong>Zero external JavaScript or CSS libraries.</strong> This application uses pure HTML5, CSS3, SVG, HTML5 Canvas,
+          and vanilla ES6 JavaScript with no build step, no npm packages, and no runtime CDN calls. The USGS National Map
+          topographic basemap tile (<code>topo-map-1km.png</code>, public domain USGS data) is stored locally inside the repository
+          so the entire 4-page suite runs cleanly offline or on GitHub Pages.
+        </p>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>4. Other Possible Simulations Evaluated (Not Yet Built)</h2>
+      <p>
+        During Phase 1 analysis of the Design Team Group 7 proposal, five feasible browser simulations were identified.
+        Option #2 was selected and built first; the remaining four are documented below for future classroom development:
+      </p>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Candidate Simulation</th>
+            <th>Status</th>
+            <th>Engineering Basis</th>
+            <th>Key Student Trade-Offs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#2. N.J.A.C. 7:8 Stormwater Runoff &amp; Hybrid Storage Simulator</strong></td>
+            <td><span class="badge badge-built">Built Here</span></td>
+            <td>NRCS TR-55, NOAA Atlas 14, NJDEP N.J.A.C. 7:8 (2/10/100-yr, current &amp; 2050&ndash;2099), Report Fig. 4 &amp; Table 7.</td>
+            <td>All-surface vs. all-underground vs. hybrid storage; soil HSG uncertainty; land take vs. 60-yr PV cost.</td>
+          </tr>
+          <tr>
+            <td><strong>#1. 60-Year Phased Development, LCCA &amp; Financial Simulator</strong></td>
+            <td><span class="badge badge-high">Feasible Next</span></td>
+            <td>Report Equations 3&ndash;4, Tables 5&ndash;6 &amp; Appendix D (60-yr renewals, 4% discount rate, NNN Class A rent).</td>
+            <td>Phase 1 Only ($13.7M) vs. Full Build ($52.75M) vs. Two-Phase; rent/CapEx gap to hit 10-year payback target.</td>
+          </tr>
+          <tr>
+            <td><strong>#3. WB-67 Truck Court, Dock Operations &amp; Phase 2 Layout Simulator</strong></td>
+            <td><span class="badge badge-high">Feasible Next</span></td>
+            <td>AASHTO WB-67 turning radius (&ge;41 ft), 180-ft truck court geometry, Florence Twp GM parking/loading rules.</td>
+            <td>Resolving the 60-space Phase 2 parking shortfall (300 vs. 360 required) without causing truck queues on John Galt Way.</td>
+          </tr>
+          <tr>
+            <td><strong>#4. Structural Framing, 60-Yr Durability &amp; Foundation Sizing Simulator</strong></td>
+            <td><span class="badge badge-med">Feasible Next</span></td>
+            <td>ASCE 7-22 hazards (115 mph wind, 30 psf snow, SDC A), Equation 1 footing sizing (2 vs. 3 ksf), ACI 318/360R.</td>
+            <td>Tilt-up concrete + steel vs. pre-engineered metal building vs. precast; bay spacing, unknown bearing capacity, 60-yr maintenance.</td>
+          </tr>
+          <tr>
+            <td><strong>#5. Corridor Traffic Impact &amp; Intersection Operations Simulator</strong></td>
+            <td><span class="badge badge-med">Feasible Next</span></td>
+            <td>ITE Land Use 150, HCA (2024) counts (107 AM / 353 PM), Equation 2 growth, NJDOT 100-trip rule, TRB HCM delay.</td>
+            <td>2023 Baseline vs. 2026 No-Build vs. Phase 1 (90 KSF) vs. Ultimate (360 KSF) at Daniels Way 4-way stop and US 130 signal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section">
+      <h2>5. Source Material &amp; Acknowledgments</h2>
+      <div class="info-card">
+        <p>
+          Grounded in the anonymized Fall 2026 senior design proposal by <strong>Design Team Group 7</strong> (Drexel University)
+          and public engineering datasets published by <strong>NJDEP</strong>, <strong>NOAA</strong>, <strong>USDA-NRCS</strong>,
+          <strong>USGS</strong>, and <strong>Florence Township</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Concept &amp; Faculty Direction: <strong>Jim Mitchell (Faculty Consultant)</strong> &middot;
+    Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon) &middot;
+    Code: <a href="credits.html#license">MIT License on GitHub (URL pending)</a> &middot;
+    <a href="index.html">Welcome</a> &middot;
+    <a href="methodology.html">Methodology &amp; Validation</a> &middot;
+    <a href="credits.html">Credits &amp; Provenance</a>
+  </footer>
+</body>
+</html>

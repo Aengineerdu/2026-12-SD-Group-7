@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology &amp; Validation — 1200 John Galt Way Stormwater Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="doc-nav">
+    <div class="doc-nav-inner">
+      <div class="doc-brand">
+        <span class="doc-brand-badge">SD GROUP 7</span>
+        <span>1200 John Galt Way &middot; Methodology &amp; Validation</span>
+      </div>
+      <nav class="doc-links" aria-label="Primary navigation">
+        <a href="index.html">Welcome</a>
+        <a href="simulator.html" class="nav-cta">Simulator</a>
+        <a href="methodology.html" class="active">Methodology &amp; Validation</a>
+        <a href="credits.html">Credits &amp; Provenance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-container">
+    <div class="notice-banner" role="note">
+      <strong>Academic Documentation:</strong> Every equation, constant, and regulatory threshold below matches
+      <code>sim.js</code> verbatim. This model is a pedagogical single-catchment approximation for classroom trade-off analysis,
+      not a permit-grade HydroCAD or HEC-HMS hydraulic design.
+    </div>
+
+    <!-- Section 1: Calculation Methodology -->
+    <section class="doc-section">
+      <h2>1. Calculation Methodology</h2>
+
+      <h3>1.1 Catchment &amp; Impervious Area Basis</h3>
+      <p>
+        The project parcel at 1200 John Galt Way covers <strong>58.03 acres</strong> (Block 158, Lot 7, Florence Township GM District).
+        The active developed drainage envelope evaluated in the simulator is fixed at <strong>A = 22.0 acres</strong>,
+        with plan-measured impervious coverage taken directly from Design Team Group 7 Report Table 7:
+        <strong>8.87 acres</strong> in Phase 1 (90,000 SF warehouse) and <strong>13.46 acres</strong> at Ultimate Build-Out (360,000 SF).
+        When the user applies a Low-Impact Development (LID) impervious reduction fraction <em>r<sub>LID</sub></em> (0%&ndash;25%),
+        effective impervious area becomes <code>A_imp = A_imp,0 &times; (1 &minus; r_LID)</code> and pervious area is
+        <code>A_perv = 22.0 &minus; A_imp</code>.
+      </p>
+
+      <h3>1.2 Design Rainfall Depths (NOAA Atlas 14 &amp; NJDEP N.J.A.C. 7:8-5.7)</h3>
+      <p>
+        24-hour design storm depths for Burlington County, NJ are derived from NOAA Atlas 14 Volume 2 baseline depths
+        (2-yr: 3.36 in; 10-yr: 5.18 in; 100-yr: 8.81 in) multiplied by NJDEP Burlington County precipitation adjustment factors:
+      </p>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Return Period</th>
+            <th>NOAA Atlas 14 Base</th>
+            <th>NJDEP Current Factor (2023)</th>
+            <th>Current Adjusted Depth (P)</th>
+            <th>NJDEP Future Factor (2050&ndash;2099)</th>
+            <th>Future Projected Depth (P)</th>
+            <th>N.J.A.C. 7:8-5.6 Peak Cap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2-Year, 24-hr</td><td>3.36 in</td><td>0.99</td><td><strong>3.33 in</strong></td><td>1.17</td><td><strong>3.93 in</strong></td><td>50% of q<sub>pre</sub></td></tr>
+          <tr><td>10-Year, 24-hr</td><td>5.18 in</td><td>1.01</td><td><strong>5.23 in</strong></td><td>1.18</td><td><strong>6.11 in</strong></td><td>75% of q<sub>pre</sub></td></tr>
+          <tr><td>100-Year, 24-hr</td><td>8.81 in</td><td>1.04</td><td><strong>9.16 in</strong></td><td>1.32</td><td><strong>11.63 in</strong></td><td>80% of q<sub>pre</sub></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.3 NRCS TR-55 Discrete-Area Runoff Depth &amp; Peak Discharge</h3>
+      <p>
+        Runoff depth <em>Q</em> (in) is computed separately for impervious surfaces (<code>CN = 98</code>) and pervious surfaces
+        (<code>CN_perv</code> = 39, 61, 74, or 80 for HSG A, B, C, or D) using the USDA-NRCS Curve Number equations to avoid
+        composite-CN bias:
+      </p>
+      <div class="eq-box">
+        S = (1000 / CN) - 10 &nbsp;&nbsp;&nbsp;&nbsp; I_a = 0.2 * S<br>
+        Q = 0 &nbsp; if P &lt;= I_a, &nbsp;&nbsp; else &nbsp; Q = (P - I_a)^2 / (P + 0.8 * S)<br>
+        Q_post = (Q_imp * A_imp + Q_perv * A_perv) / A_total<br>
+        q_p = q_u(T_c, I_a / P) * (A_total / 640) * Q
+      </div>
+      <p>
+        Time of concentration is modeled as <code>T_c,pre = 0.45 hr</code> (undeveloped meadow/brush) and
+        <code>T_c,post = 0.18 hr</code> (paved industrial site). Unit peak discharge <code>q_u</code> (csm/in) is interpolated
+        from the NRCS TR-55 Exhibit 4-III (Type III rainfall distribution) polynomial coefficients.
+      </p>
+
+      <h3>1.4 Required Detention Storage, Footprints &amp; Drain-Down Time</h3>
+      <p>
+        For each storm event (2-, 10-, and 100-year), allowable peak discharge is <code>q_allow = f_NJDEP &times; q_pre</code>.
+        Required detention storage <code>V_s</code> is estimated via the TR-55 Chapter 6 Type III storage-indication polynomial,
+        and the basin system is sized to the <strong>governing storm</strong> across all three return periods:
+      </p>
+      <div class="eq-box">
+        r = q_allow / q_post &nbsp;&nbsp; (clamped to [0.05, 0.95])<br>
+        V_s / V_r = 0.682 - 1.43*r + 1.64*r^2 - 0.804*r^3 &nbsp;&nbsp; (clamped to [0.08, 0.85])<br>
+        V_gov = max(V_s,2yr, V_s,10yr, V_s,100yr)<br>
+        A_surf (ac) = V_surf / (43,560 * d_pond * 0.82) &nbsp;&nbsp;&nbsp; A_sub (ac) = V_sub / (43,560 * h_chamber * 0.65)
+      </div>
+      <p>
+        Drain-down time is checked against the NJDEP BMP Manual maximum of <strong>72 hours</strong>, combining native soil infiltration
+        (HSG A: 2.00, B: 0.80, C: 0.25, D: 0.05 in/hr) with engineered underdrain/orifice drawdown.
+      </p>
+
+      <h3>1.5 Water Quality (TSS) &amp; 60-Year Present Value Lifecycle Cost</h3>
+      <p>
+        Per N.J.A.C. 7:8-5.5 and NJDEP BMP Manual Table 5-2, surface bioretention is credited at <strong>90% TSS removal</strong>
+        and subsurface storage with a hydrodynamic separator (MTD) pre-treatment train at <strong>80% TSS removal</strong>; the hybrid
+        alternative uses the volume-weighted average. Conceptual 2026 unit costs are <strong>$18/cf</strong> for surface bioretention
+        and <strong>$46/cf</strong> for H-20/HL-93 traffic-rated subsurface chambers beneath the truck court. Following Report Section 4.7
+        and Table 13, 60-year Present Value Lifecycle Cost uses a <strong>4% real discount rate</strong>:
+      </p>
+      <div class="eq-box">
+        LCCA_PV = CapEx + Annual_OM * [1 - (1 + 0.04)^(-60)] / 0.04 + Rehab_Yr30 / (1.04)^30 + Rehab_Yr60 / (1.04)^60
+      </div>
+    </section>
+
+    <!-- Section 2: Source Publications & Standards -->
+    <section class="doc-section">
+      <h2>2. Source Publications &amp; Engineering Standards</h2>
+      <ol>
+        <li><strong>Design Team Group 7 (Fall 2026).</strong> <em>1200 John Galt Way Industrial Warehouse Proposal</em> (Sections 2.1, 4.1, 4.6, 4.7, Figure 4, Table 7, Table 13). Drexel University Senior Design (anonymized student project document).</li>
+        <li><strong>NJDEP (2023).</strong> <em>Stormwater Management Rules, N.J.A.C. 7:8</em> (including Inland Flood Protection Rule current and 2050&ndash;2099 projected precipitation adjustment factors in N.J.A.C. 7:8-5.7(d)). New Jersey Department of Environmental Protection, Trenton, NJ.</li>
+        <li><strong>NJDEP (2024).</strong> <em>New Jersey Stormwater Best Management Practices (BMP) Manual</em>, Chapters 5, 9.1 (Bioretention), and 9.5 (Infiltration/Subsurface Basins). NJDEP, Trenton, NJ.</li>
+        <li><strong>NOAA / NWS (2006 / Updated).</strong> <em>Precipitation-Frequency Atlas of the United States, Atlas 14, Volume 2</em> (Burlington County, NJ 24-hour durations). National Oceanic and Atmospheric Administration.</li>
+        <li><strong>USDA-NRCS (1986).</strong> <em>Urban Hydrology for Small Watersheds, Technical Release 55 (TR-55)</em>, 2nd Ed. Natural Resources Conservation Service, Washington, DC.</li>
+        <li><strong>Florence Township (2026).</strong> <em>Code of the Township of Florence, Chapter 91, Land Use, &sect;&sect; 91-239 to 91-248</em> (General Manufacturing GM District). Florence Township, NJ.</li>
+        <li><strong>USGS National Map.</strong> <em>USGSTopo Basemap Service</em> (1.2 km &times; 1.2 km topographic tile centered at 40.10621&deg; N, 74.80427&deg; W, stored locally as <code>topo-map-1km.png</code>).</li>
+      </ol>
+    </section>
+
+    <!-- Section 3: How to Validate the Simulation -->
+    <section class="doc-section">
+      <h2>3. How to Validate the Simulation</h2>
+      <p>Before relying on any stormwater design for Winter 2027 70% design or permitting, students should execute this four-part validation protocol:</p>
+      <table class="doc-table">
+        <thead>
+          <tr><th>Validation Step</th><th>Procedure</th><th>Acceptance Criterion</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Geotechnical &amp; Field Calibration</strong></td>
+            <td>Perform site-specific soil borings, double-ring infiltrometer / permeability tests, and seasonal high groundwater table (SHWT) monitoring across B1, B2, B3, U1, and F1.</td>
+            <td>Confirm actual Hydrologic Soil Group, design infiltration rate (with NJDEP factor of safety of 2), and minimum 2-ft vertical separation to SHWT.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Industry Software Cross-Verification</strong></td>
+            <td>Build the delineated subcatchment, reach, and pond-routing network in <strong>HydroCAD</strong> or <strong>USACE HEC-HMS</strong> using NOAA Atlas 14 Type III / Delmarva unit hydrographs and stage-storage-discharge outlet curves.</td>
+            <td>Peak outflows for 2-, 10-, and 100-yr storms (both current and 2050&ndash;2099) match within &plusmn;10% and satisfy N.J.A.C. 7:8-5.6 without overtopping.</td>
+          </tr>
+          <tr>
+            <td><strong>3. CAD &amp; Code Geometric Verification</strong></td>
+            <td>Overlay sized footprints of B1&ndash;B3, U1, and F1 onto AutoCAD Sheet 10.01 with finished floor elevations, 3:1 basin side slopes, utility easements, and the 75-ft front / 50-ft side setbacks.</td>
+            <td>Zero encroachment into utility easements, setbacks, WB-67 swept paths, or the 60 additional parking spaces required for Phase 2.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Sensitivity &amp; Boundary Testing</strong></td>
+            <td>Run the simulator at extreme boundaries: HSG A vs. HSG D, Phase 1 vs. Ultimate, Current vs. 2050&ndash;2099 rainfall, and 20% vs. 85% hybrid splits; export CSV and verify monotonicity.</td>
+            <td>Verify storage increases monotonically with rainfall/imperviousness, drain-down warns above 72 hr in clay without underdrains, and weighted scores sum consistently.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 4: Potential Future Extensions -->
+    <section class="doc-section">
+      <h2>4. Potential Future Extensions</h2>
+      <table class="doc-table">
+        <thead>
+          <tr><th>Proposed Extension</th><th>Feasibility</th><th>Pedagogical Value</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Multi-Stage Outlet Structure Designer</strong> (V-notch weir + low-flow orifice + emergency spillway)</td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Teaches students how a single outlet riser simultaneously satisfies the 50% (2-yr), 75% (10-yr), and 80% (100-yr) peak caps.</td>
+          </tr>
+          <tr>
+            <td><strong>NJDEP Annual Groundwater Recharge Spreadsheet (NJGRS) Module</strong></td>
+            <td><span class="badge badge-high">High</span></td>
+            <td>Adds explicit N.J.A.C. 7:8-5.4 annual recharge deficit checking alongside peak-rate detention.</td>
+          </tr>
+          <tr>
+            <td><strong>Subcatchment Split (Roof vs. Truck Court vs. Car Parking)</strong></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td>Demonstrates why NJDEP requires 80% TSS treatment specifically on motor-vehicle surfaces rather than clean roof runoff.</td>
+          </tr>
+          <tr>
+            <td><strong>Coupled Stormwater + 60-Year Financial Payback Link</strong></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td>Feeds live stormwater CapEx and O&amp;M directly into the Report Table 5/6 warehouse payback and NPV calculator.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Concept &amp; Faculty Direction: <strong>Jim Mitchell (Faculty Consultant)</strong> &middot;
+    Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon) &middot;
+    Code: <a href="credits.html#license">MIT License on GitHub (URL pending)</a> &middot;
+    <a href="index.html">Welcome</a> &middot;
+    <a href="methodology.html">Methodology &amp; Validation</a> &middot;
+    <a href="credits.html">Credits &amp; Provenance</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator — 1200 John Galt Way N.J.A.C. 7:8 Stormwater Trade-Off Tool</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="sim-body">
+  <header class="sim-topbar">
+    <div class="sim-title-block">
+      <div class="sim-title">1200 John Galt Way &mdash; N.J.A.C. 7:8 Stormwater Simulator</div>
+      <div class="sim-subtitle">Undergraduate Student Project Concept (Not Reality) &middot; Design Team Group 7</div>
+    </div>
+
+    <div class="sim-tabs" role="tablist" aria-label="Stormwater alternatives">
+      <button class="sim-tab" data-alt="baseline" role="tab" aria-selected="false">Baseline (No BMP)</button>
+      <button class="sim-tab" data-alt="surface" role="tab" aria-selected="false">Alt A: All-Surface (B1&ndash;B3)</button>
+      <button class="sim-tab" data-alt="underground" role="tab" aria-selected="false">Alt B: All-Underground (U1)</button>
+      <button class="sim-tab active" data-alt="hybrid" role="tab" aria-selected="true">Alt C: Hybrid (Proposed)</button>
+    </div>
+
+    <div class="sim-top-actions">
+      <button id="btnCompare" class="sim-btn primary">Compare All Alternatives</button>
+      <a href="index.html" class="sim-btn">Welcome</a>
+      <a href="methodology.html" class="sim-btn">Methodology</a>
+      <a href="credits.html" class="sim-btn">Credits</a>
+    </div>
+  </header>
+
+  <main class="sim-workspace">
+    <!-- Left Sidebar: Scenario & Design Controls -->
+    <aside class="sim-sidebar" aria-label="Simulation controls">
+      <div class="panel-group">
+        <h3>1. Site &amp; Storm Scenario</h3>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Development Phase</span><span id="lblPhase" class="ctrl-val">Phase 1 (8.87 ac)</span></div>
+          <div class="seg-group two-col">
+            <button class="seg-btn active" data-phase="phase1">Phase 1 (90 KSF)</button>
+            <button class="seg-btn" data-phase="ultimate">Ultimate (360 KSF)</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Design Storm (24-hr)</span><span id="lblStorm" class="ctrl-val">10-Yr (5.23 in)</span></div>
+          <div class="seg-group">
+            <button class="seg-btn" data-storm="2">2-Yr</button>
+            <button class="seg-btn active" data-storm="10">10-Yr</button>
+            <button class="seg-btn" data-storm="100">100-Yr</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>NJDEP Climate Regime</span><span id="lblClimate" class="ctrl-val">Current (2023)</span></div>
+          <div class="seg-group two-col">
+            <button class="seg-btn active" data-climate="current">Current Adjusted</button>
+            <button class="seg-btn" data-climate="future">Future 2050&ndash;2099</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Soil Group (No Geotech Yet)</span><span id="lblSoil" class="ctrl-val">HSG B (0.80 in/hr)</span></div>
+          <select id="selSoil" class="sim-select">
+            <option value="A">HSG A &mdash; Sand (f = 2.00 in/hr, CN 39)</option>
+            <option value="B" selected>HSG B &mdash; Sandy Loam (f = 0.80 in/hr, CN 61)</option>
+            <option value="C">HSG C &mdash; Silt Loam (f = 0.25 in/hr, CN 74)</option>
+            <option value="D">HSG D &mdash; Clay / High WT (f = 0.05 in/hr, CN 80)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <h3>2. Design Parameter Tweaks</h3>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Hybrid Surface Share</span><span id="lblHybridSplit" class="ctrl-val">60% Surf / 40% Sub</span></div>
+          <input id="rngHybridSplit" class="sim-range" type="range" min="20" max="85" step="5" value="60">
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Surface Ponding Depth</span><span id="lblPondDepth" class="ctrl-val">2.5 ft</span></div>
+          <input id="rngPondDepth" class="sim-range" type="range" min="1.5" max="4.0" step="0.25" value="2.5">
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Underground Chamber Height</span><span id="lblChamberH" class="ctrl-val">4.5 ft</span></div>
+          <input id="rngChamberH" class="sim-range" type="range" min="3.0" max="6.0" step="0.5" value="4.5">
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>LID Impervious Reduction</span><span id="lblLid" class="ctrl-val">0%</span></div>
+          <input id="rngLid" class="sim-range" type="range" min="0" max="25" step="5" value="0">
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <h3>3. Stakeholder Priority Weights</h3>
+
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>N.J.A.C. 7:8 Compliance</span><span id="lblWReg" class="ctrl-val">30%</span></div>
+          <input id="wReg" class="sim-range weight-slider" type="range" min="0" max="60" step="5" value="30">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>60-Yr Lifecycle Cost</span><span id="lblWCost" class="ctrl-val">25%</span></div>
+          <input id="wCost" class="sim-range weight-slider" type="range" min="0" max="60" step="5" value="25">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Developable Land Saved</span><span id="lblWLand" class="ctrl-val">20%</span></div>
+          <input id="wLand" class="sim-range weight-slider" type="range" min="0" max="60" step="5" value="20">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>Water Quality &amp; Recharge</span><span id="lblWWq" class="ctrl-val">15%</span></div>
+          <input id="wWq" class="sim-range weight-slider" type="range" min="0" max="60" step="5" value="15">
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-label"><span>60-Yr Maintainability</span><span id="lblWOm" class="ctrl-val">10%</span></div>
+          <input id="wOm" class="sim-range weight-slider" type="range" min="0" max="60" step="5" value="10">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Canvas: Scaled 2D Site Plan + Live Storm Hydrograph -->
+    <section class="sim-center" aria-label="Interactive site plan and hydrograph">
+      <div class="canvas-toolbar">
+        <div class="playback-wrap">
+          <button id="btnPlayPause" class="sim-btn primary">Pause</button>
+          <button id="btnReset" class="sim-btn">Reset Defaults</button>
+          <span style="color:#94a3b8;white-space:nowrap;">Storm Hour:</span>
+          <input id="rngTime" class="sim-range" type="range" min="0" max="24" step="0.1" value="12.2" style="max-width:170px;">
+          <span id="lblTime" class="ctrl-val" style="min-width:52px;">12.2 hr</span>
+        </div>
+        <span id="compliancePill" class="status-pill status-pass">N.J.A.C. 7:8 PASS</span>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="stormCanvas" aria-label="Scaled 2D stormwater layout and 24-hour runoff hydrograph"></canvas>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Live KPIs & Detailed Engineering Metrics -->
+    <aside class="sim-rightbar" aria-label="Quantitative metrics">
+      <div class="panel-group">
+        <h3>Key Performance Indicators</h3>
+        <div class="kpi-grid">
+          <div id="kpiPeakCard" class="kpi-card ok">
+            <div class="kpi-label">Peak Outflow</div>
+            <div id="kpiPeak" class="kpi-val">-- cfs</div>
+            <div id="kpiPeakSub" class="kpi-sub">Limit: -- cfs</div>
+          </div>
+          <div id="kpiScoreCard" class="kpi-card">
+            <div class="kpi-label">Weighted Score</div>
+            <div id="kpiScore" class="kpi-val">-- / 100</div>
+            <div id="kpiScoreSub" class="kpi-sub">Current weights</div>
+          </div>
+          <div id="kpiCapexCard" class="kpi-card">
+            <div class="kpi-label">Stormwater CapEx</div>
+            <div id="kpiCapex" class="kpi-val">$--M</div>
+            <div id="kpiCapexSub" class="kpi-sub">60-yr PV: $--M</div>
+          </div>
+          <div id="kpiLandCard" class="kpi-card">
+            <div class="kpi-label">Surface Land Used</div>
+            <div id="kpiLand" class="kpi-val">-- ac</div>
+            <div id="kpiLandSub" class="kpi-sub">Basin footprint</div>
+          </div>
+          <div id="kpiTssCard" class="kpi-card ok">
+            <div class="kpi-label">TSS Removal</div>
+            <div id="kpiTss" class="kpi-val">--%</div>
+            <div id="kpiTssSub" class="kpi-sub">NJDEP min: 80%</div>
+          </div>
+          <div id="kpiDrainCard" class="kpi-card ok">
+            <div class="kpi-label">Drain-Down Time</div>
+            <div id="kpiDrain" class="kpi-val">-- hr</div>
+            <div id="kpiDrainSub" class="kpi-sub">NJDEP max: 72 hr</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-group">
+        <h3>Detailed Hydrologic &amp; LCCA Metrics</h3>
+        <table class="metrics-table">
+          <thead>
+            <tr><th>Metric</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rainfall Depth (Selected)</td><td id="mRain">--</td></tr>
+            <tr><td>Effective Impervious Area</td><td id="mImp">--</td></tr>
+            <tr><td>Pre-Dev Peak (q<sub>pre</sub>)</td><td id="mQpre">--</td></tr>
+            <tr><td>Post-Dev Uncontrolled (q<sub>post</sub>)</td><td id="mQpost">--</td></tr>
+            <tr><td>2-Yr Outflow / 50% Limit</td><td id="m2yr">--</td></tr>
+            <tr><td>10-Yr Outflow / 75% Limit</td><td id="m10yr">--</td></tr>
+            <tr><td>100-Yr Outflow / 80% Limit</td><td id="m100yr">--</td></tr>
+            <tr><td>Governing Storage Required</td><td id="mStorage">--</td></tr>
+            <tr><td>Surface / Subsurface Split</td><td id="mSplitVol">--</td></tr>
+            <tr><td>Truck Court U1 Coverage</td><td id="mU1Cov">--</td></tr>
+            <tr><td>Annual O&amp;M Allowance</td><td id="mOm">--</td></tr>
+            <tr><td>60-Yr PV Lifecycle Cost (4%)</td><td id="mLcca">--</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="sim-footer">
+    Concept &amp; Faculty Direction: <strong>Jim Mitchell (Faculty Consultant)</strong> &middot;
+    Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon) &middot;
+    Code: <a href="credits.html#license">MIT License on GitHub (URL pending)</a> &middot;
+    <a href="index.html">Welcome</a> &middot;
+    <a href="methodology.html">Methodology &amp; Validation</a> &middot;
+    <a href="credits.html">Credits &amp; Provenance</a>
+  </footer>
+
+  <!-- Compare All Alternatives Modal -->
+  <div id="compareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="compareTitle">Compare All Stormwater Alternatives (Current Scenario &amp; Tweaks)</h2>
+        <button id="btnCloseModal" class="btn-secondary" style="padding:0.35rem 0.7rem;">Close</button>
+      </div>
+      <div class="modal-body">
+        <p id="compareSubtitle" style="margin:0 0 0.75rem;font-size:0.84rem;color:#475569;"></p>
+        <div style="overflow-x:auto;">
+          <table id="compareTable" class="compare-table"></table>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnExportCsv" class="btn-primary" style="padding:0.5rem 0.95rem;font-size:0.86rem;">Export Benchmark CSV</button>
+        <button id="btnCloseModal2" class="btn-secondary" style="padding:0.5rem 0.95rem;font-size:0.86rem;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sim.js"></script>
+</body>
+</html>
